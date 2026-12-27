@@ -1,0 +1,26 @@
+{
+  "name": "knock-now",
+  "productName": "Knock Now",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A door sign for people who work at home. It says when you are talking and when it is fine to knock, without a microphone.",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && electron .",
+    "simulate": "npm run build && electron . --simulate",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "6.0.0",
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "esbuild": "0.25.12"
+  }
+}
