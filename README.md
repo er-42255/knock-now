@@ -41,12 +41,12 @@ It has been run on Windows 11 and nowhere else yet. According to Presage, the SD
 | What the SDK reports | What the sign makes of it | Source |
 | --- | --- | --- |
 | `TALKING` | "Don't knock", and starts the count of quiet seconds again | [src/core/sign.js](src/core/sign.js) |
-| `PULSE_RATE`, `BREATHING_RATE` | Proof that a living person is there. Without it the sign says "Can't tell" | [src/core/sign.js](src/core/sign.js) |
-| `validationStatus` | "Nobody here" and "Two people" | [src/core/signals.js](src/core/signals.js) |
+| `PULSE_RATE`, `BREATHING_RATE` | Evidence that somebody is there. Without it the sign says "Can't tell" | [src/core/sign.js](src/core/sign.js) |
+| `validationStatus`, and whether `TALKING` samples still arrive | "Nobody here" and "Two people" | [src/core/signals.js](src/core/signals.js) |
 
 "Knock now" needs all of these at once: a face within the last 4 seconds, only one of them, no talking for as long as you chose (5 to 60 seconds), and a stable pulse or breath within the last minute. [test/sign.test.js](test/sign.test.js) checks that on 2,000 random days.
 
-The pulse rule comes from a test that went wrong. Shown a picture of a spreadsheet, the SDK reported a face and a moment of talking, and the sign invited people to knock. It never found a pulse in the spreadsheet, so now a pulse or a breath is what counts.
+The pulse rule comes from a test that went wrong. Shown a picture of a spreadsheet, the SDK reported a face and a moment of talking, and the sign invited people to knock. It never found a pulse in the spreadsheet, so now a pulse or a breath is what counts. That stops pictures, not deliberate fakes: an animated portrait with a pulse painted in gets through.
 
 Limits: silence on a call looks the same as no call, so choose a longer wait if you mostly listen. The sign reads one person. It can't tell who you are talking to. **Don't knock, whatever happens** is always there for the rest.
 
@@ -62,7 +62,7 @@ People in the hallway see a title and one line. Here is what happens to the rest
 - **Telemetry from the SDK:** disabled.
 - **How long Presage keeps it:** see the [privacy policy](https://presagetech.com/legal/privacy-policy).
 
-The sign uses a pulse to tell a person from a picture. It says nothing about anyone's health.
+The sign uses a pulse to tell a person from a still picture. It says nothing about anyone's health.
 
 ## Credits
 
